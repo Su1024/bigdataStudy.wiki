@@ -11,6 +11,9 @@
 ### 2.Flume初体验
 
 #### 2.1 构建一个简单的案例
+
+##### 2.1.1 配置文件
+
 配置一个监听 netcat 4444 端口发送的数据到我们的 控制台打印输出
 ```shell
 # example.conf: A single-node Flume configuration
@@ -39,8 +42,30 @@ a1.sinks.k1.channel = c1
 ```
 此配置定义名为a1的单个代理。 a1具有侦听端口44444上的数据的源，在内存中缓冲事件数据的通道以及将事件数据记录到控制台的接收器。配置文件为各个组件命名，然后描述它们的类型和配置参数。给定的配置文件可能会定义几个命名的代理。当启动给定的Flume进程时，会传递一个标志，告诉它要显示哪个命名的代理。
 
-启动命令
+##### 2.1.2 启动命令
+
 ```shell
 $ bin/flume-ng agent --conf conf --conf-file example.conf --name a1 -Dflume.root.logger=INFO,console
-
 ```
+
+
+
+##### 2.1.3 查看结果
+
+**启动日志**
+
+![image-20200812164908044](/Users/sugm/Library/Application Support/typora-user-images/image-20200812164908044.png)
+
+
+
+**启动客户端**
+
+生产消息
+
+![image-20200812164847019](/Users/sugm/Library/Application Support/typora-user-images/image-20200812164847019.png)
+
+
+
+**查看采集到日志信息**
+
+![image-20200812164934009](/Users/sugm/Library/Application Support/typora-user-images/image-20200812164934009.png)
